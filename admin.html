@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard</title>
+  <style>
+    nav {
+      background-color: #0a67e0;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <h1 style="text-size-adjust: calc(20px); color: white; text-align: center; font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;">
+      Admin Dashboard
+    </h1>
+  </nav>
+
+  <h2 style="color: blue; text-align: center;"></h2>
+
+  <table id="adminTable" border="1" style="border-collapse: collapse; width: 70%; margin: auto; background-color: #ffffff;">
+    <tr style="background-color: #cce5ff; text-align: center;">
+      <th style="padding: 10px;">STUDENT NAME</th>
+      <th style="padding: 10px;">PROJECT TITLE</th>
+      <th style="padding: 10px;">PROGRESS</th>
+      <th style="padding: 10px;">FEEDBACK</th>
+    </tr>
+    <tr>
+      <td style="padding: 10px;">Prem</td>
+      <td style="padding: 10px;">Smart irrigation system</td>
+      <td style="padding: 10px; color: green;">80%</td>
+      <td style="padding: 10px;">Needs testing reports</td>
+    </tr>
+    <tr>
+      <td style="padding: 10px;">Tarun</td>
+      <td style="padding: 10px;">AI Study Assistant</td>
+      <td style="padding: 10px; color: red;">Pending review</td>
+      <td style="padding: 10px;">Awaiting documentation upload</td>
+    </tr>
+    <tr>
+      <td style="padding: 10px;">Sampath</td>
+      <td style="padding: 10px;">Disaster Management</td>
+      <td style="padding: 10px; color: green;">100%</td>
+      <td style="padding: 10px;">Completed</td>
+    </tr>
+  </table>
+
+  <div style="text-align: center; margin-top: 20px;">
+    <input type="file" id="reviewFiles" style="display: none;" multiple>
+
+    
+    <button class="btn btn-primary" onclick="document.getElementById('reviewFiles').click();">
+      Review Submisions
+    </button>
+    <br><br>
+    <a href="index.html">⬅ Back to Home</a>
+  </div>
+
+  <script>
+    const reviewInput = document.getElementById('reviewFiles');
+    const adminTable = document.getElementById('adminTable');
+
+    reviewInput.addEventListener('change', function () {
+      if (reviewInput.files.length > 0) {
+        let names = [];
+        for (let i = 0; i < reviewInput.files.length; i++) {
+          names.push(reviewInput.files[i].name);
+        }
+        alert('Selected file(s): ' + names.join(', '));
+        for (let i = 0; i < reviewInput.files.length; i++) {
+          const fileName = reviewInput.files[i].name;
+
+          const studentName = prompt("Enter Student Name for file: " + fileName);
+          if (!studentName) continue;
+
+          const projectTitle = prompt("Enter Project Title:", fileName);
+          if (!projectTitle) continue;
+
+          const progress = prompt("Enter Progress (e.g., 80%, Pending review, 100%):");
+          if (!progress) continue;
+
+          const feedback = prompt("Enter Feedback:");
+          if (!feedback) continue;
+
+          
+          const newRow = adminTable.insertRow(-1);
+
+          const cell1 = newRow.insertCell(0);
+          const cell2 = newRow.insertCell(1);
+          const cell3 = newRow.insertCell(2);
+          const cell4 = newRow.insertCell(3);
+
+          cell1.style.padding = "10px";
+          cell2.style.padding = "10px";
+          cell3.style.padding = "10px";
+          cell4.style.padding = "10px";
+
+          if (progress.toLowerCase().includes("pending")) {
+            cell3.style.color = "red";
+          } else {
+            cell3.style.color = "green";
+          }
+
+          cell1.textContent = studentName;
+          cell2.textContent = projectTitle;
+          cell3.textContent = progress;
+          cell4.textContent = feedback;
+        }
+      }
+    });
+  </script>
+</body>
+</html>

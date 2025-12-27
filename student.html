@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard</title>
+  <style>
+    nav {
+      background-color: #0a67e0;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <h1 style="text-size-adjust: calc(20px); color: white; text-align: center; font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;">
+      Student Dashboard
+    </h1>
+  </nav>
+
+  <table id="projectTable" border="1" style="border-collapse: collapse; width: 70%; margin: auto; background-color: #ffffff;">
+    <tr style="background-color: #cce5ff; text-align: center;">
+      <th style="padding: 10px;">PROJECT TITLE</th>
+      <th style="padding: 10px;">DESCRIPTION</th>
+      <th style="padding: 10px;">STATUS</th>
+      <th style="padding: 10px;">LAST UPDATED</th>
+    </tr>
+    <tr>
+      <td style="padding: 10px;">1.Smart Irrigation System</td>
+      <td style="padding: 10px;">IoT-based water management solution for farms.</td>
+      <td style="padding: 10px; color: red;">In Progress</td>
+      <td style="padding: 10px;">Nov 10, 2025</td>
+    </tr>
+    <tr>
+      <td style="padding: 10px;">2.AI Study Assistant</td>
+      <td style="padding: 10px;">AI chatbot that helps students organize notes and schedules</td>
+      <td style="padding: 10px; color: green;">Under Review</td>
+      <td style="padding: 10px;">Nov 22, 2025</td>
+    </tr>
+    <tr>
+      <td style="padding: 10px;">3.Disaster management</td>
+      <td style="padding: 10px;">Food Supply for affected people</td>
+      <td style="padding: 10px; color: green;">Under Review</td>
+      <td style="padding: 10px;">Nov 30, 2025</td>
+    </tr>
+  </table>
+
+  <div style="text-align: center; margin-top: 20px;">
+    
+    <input type="file" id="projectFile" style="display: none;">
+
+    <button class="btn btn-primary" onclick="document.getElementById('projectFile').click();">
+      Upload New Project
+    </button>
+    <br><br>
+    <a href="index.html">⬅ Back to Home</a>
+  </div>
+
+  <script>
+    const fileInput = document.getElementById('projectFile');
+    const table = document.getElementById('projectTable');
+
+    fileInput.addEventListener('change', function () {
+      if (fileInput.files.length > 0) {
+        const fileName = fileInput.files[0].name;
+
+        
+        const title = prompt("Enter Project Title:", fileName);
+        if (!title) return; 
+
+        const description = prompt("Enter Project Description:");
+        if (!description) return;
+
+        const status = prompt("Enter Status (e.g., In Progress, Under Review, Completed):");
+        if (!status) return;
+
+        const lastUpdated = prompt("Enter Last Updated date (e.g., Dec 26, 2025):");
+        if (!lastUpdated) return;
+
+        
+        const newRow = table.insertRow(-1);
+        const cell1 = newRow.insertCell(0);
+        const cell2 = newRow.insertCell(1);
+        const cell3 = newRow.insertCell(2);
+        const cell4 = newRow.insertCell(3);
+
+    
+        const rowNumber = table.rows.length - 1;
+
+        cell1.style.padding = "10px";
+        cell2.style.padding = "10px";
+        cell3.style.padding = "10px";
+        cell4.style.padding = "10px";
+
+        if (status.toLowerCase().includes("progress")) {
+          cell3.style.color = "red";
+        } else {
+          cell3.style.color = "green";
+        }
+
+        cell1.textContent = rowNumber + "." + title;
+        cell2.textContent = description;
+        cell3.textContent = status;
+        cell4.textContent = lastUpdated;
+      }
+    });
+  </script>
+</body>
+</html>
